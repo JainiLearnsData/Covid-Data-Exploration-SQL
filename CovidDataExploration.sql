@@ -98,3 +98,25 @@ ORDER BY peopledied DESC;
 -- Africa 121,784; Oceania 1,046; International 15.
 -- Insight: Europe had the highest continent death total.
 -- World and European Union are extra total rows, not continents.
+
+-- Task 6: Vaccination rollout — rolling people vaccinated
+-- JOIN deaths + vaccinations on location and date.
+-- Rolling total per country, then percentage of population.
+WITH PopVsVac AS (
+    SELECT dea.continent, dea.location, dea.date, dea.population,
+           vac.new_vaccinations,
+           SUM(CAST(vac.new_vaccinations AS BIGINT)) OVER (
+               PARTITION BY dea.location
+               ORDER BY dea.date
+           ) AS RollingPeopleVaccinated
+    FROM CovidDeaths dea
+    JOIN CovidVaccinations vac
+      ON dea.location = vac.location
+     AND dea.date = vac.date
+    WHERE dea.continent IS NOT NULL
+)
+SELECT *, (RollingPeopleVaccinated / population) * 100 AS PercentVaccinated
+FROM PopVsVac
+ORDER BY location, date;
+-- Insight to add after running: which countries reached high
+-- PercentVaccinated earliest, and how India compared.
