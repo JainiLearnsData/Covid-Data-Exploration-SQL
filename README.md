@@ -110,3 +110,22 @@ Result: Europe 1,016,750; North America 847,942; South America 672,415; Asia 520
 
 Insight: Europe had the highest continent death total.
 
+Finding 6 — Vaccination rollout
+
+Rolling people vaccinated per country, as percentage of population, joining both tables on location and date. Full query in CovidDataExploration.sql Task 7.
+
+Skills shown
+
+SQL Server, SELECT/WHERE/GROUP BY/HAVING, JOIN, CTE, window functions (ROW_NUMBER, rolling SUM OVER PARTITION BY), CAST, CASE, stored procedures, data exploration, insight writing.
+
+Final insights for leadership
+
+Infection spread is not death risk: Andorra had highest infection share (17.13%), Hungary highest deaths vs population (0.285%); only Czechia was in both top lists.
+
+Continents were hit very differently: Europe highest continent death total (1,016,750), Oceania lowest (1,046).
+
+India's death percentage peaked early at 3.60% on 12 April 2020, then fell to about 1% in 2021 — early percentages need date and case-size context.
+
+
+By: Jaini Shah — SQL portfolio project, AlexTheAnalyst Data Analyst Bootcamp.
+
